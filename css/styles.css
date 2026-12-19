@@ -1236,3 +1236,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   }
   .badge-num { font-size: 1.8rem; }
 }
+
+/* ---------- SLIM LAYOUT ---------- */
+.book-section .book-inner--solo { display: flex; justify-content: center; }
+.cases-section .cases-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.story-more { margin: 0 0 1.5rem; }
+.story-more summary { cursor: pointer; color: var(--gold); padding: 0.75rem 0; }
+.dk-strip { padding: 3rem 0; text-align: center; background: var(--bg-2); border-top: 1px solid var(--border); }
+.dk-strip p { margin: 0 0 1.25rem; color: var(--text-muted); }
+.services-note { margin: 2rem auto 0; text-align: center; color: var(--gold); }

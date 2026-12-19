@@ -19,7 +19,6 @@
     updateActiveNav();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
   /* ---------- ACTIVE NAV LINKS ---------- */
   const sections = document.querySelectorAll('section[id], div[id]');
@@ -40,6 +39,8 @@
       }
     });
   }
+
+  onScroll();
 
   /* ---------- HAMBURGER MENU ---------- */
   const hamburger = document.getElementById('hamburger');
@@ -176,7 +177,7 @@
   var chapterTrack = document.getElementById('chapterTrack');
   if (chapterTrack) {
     var chapterDots = chapterTrack.querySelectorAll('.chapter-dot');
-    var chapterIds = ['home', 'book', 'services', 'story', 'why', 'clients', 'contact'];
+    var chapterIds = ['home', 'services', 'about', 'book', 'contact'];
 
     function updateChapterTrack() {
       if (window.scrollY > 200) {
@@ -225,32 +226,6 @@
     } else {
       heroPhoto.addEventListener('load', function () { heroPhoto.classList.add('loaded'); });
     }
-  }
-
-  /* ---------- CONTACT FORM ---------- */
-  const form = document.getElementById('contactForm');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      const btn = form.querySelector('.btn-submit');
-      const lang = htmlEl.getAttribute('data-lang') || 'en';
-
-      btn.textContent = lang === 'de' ? 'Sende...' : 'Sending...';
-      btn.disabled = true;
-
-      /* Simulate send (replace with real endpoint / Formspree / EmailJS) */
-      setTimeout(function () {
-        form.innerHTML =
-          '<div class="form-success visible">' +
-          '<p>' +
-          (lang === 'de'
-            ? 'Vielen Dank — ich melde mich innerhalb von 24 Stunden.'
-            : 'Thank you — I\'ll be in touch within 24 hours.') +
-          '</p></div>';
-        window.open('https://calendly.com/dreamkeymedia/new-meeting-1', '_blank');
-      }, 900);
-    });
   }
 
 })();
