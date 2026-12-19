@@ -111,7 +111,7 @@
         const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
         if (!isNaN(num)) {
           animateCounter(el, num, 1600);
-          if (raw.endsWith('K')) setTimeout(function () { el.textContent = raw; }, 1700);
+          if (raw.indexOf('K') > -1) setTimeout(function () { el.textContent = raw; }, 1700);
         }
         counterObserver.unobserve(el);
       }
