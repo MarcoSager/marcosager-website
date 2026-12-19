@@ -108,14 +108,10 @@
       if (entry.isIntersecting) {
         const el = entry.target;
         const raw = el.textContent.trim();
-        if (raw === '200K') {
-          animateCounter(el, 200, 1800);
-          const origAfter = 'K';
-          const clone = el;
-          setTimeout(function () { clone.textContent = '200K'; }, 1900);
-        } else {
-          const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
-          if (!isNaN(num)) animateCounter(el, num, 1600);
+        const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+        if (!isNaN(num)) {
+          animateCounter(el, num, 1600);
+          if (raw.endsWith('K')) setTimeout(function () { el.textContent = raw; }, 1700);
         }
         counterObserver.unobserve(el);
       }
