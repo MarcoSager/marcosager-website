@@ -11,8 +11,8 @@
   --gold-light: #e8c96a;
   --gold-dim:   #8a6e2f;
   --text:       #e8e4dc;
-  --text-muted: #8a8275;
-  --text-faint: #4a473f;
+  --text-muted: #f2f0ea;
+  --text-faint: #cfcac0;
   --border:     rgba(201,168,76,0.18);
   --glass:      rgba(18,18,28,0.7);
   --glass-blur: blur(16px) saturate(1.3);

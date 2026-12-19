@@ -53,8 +53,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/blog.css">
+    <link rel="stylesheet" href="../css/styles.css?v=6">
+    <link rel="stylesheet" href="../css/blog.css?v=2">
 </head>
 <body>
 
@@ -125,6 +125,7 @@
 <div class="blog-filters" id="blogFilters">
     <div class="blog-filters-inner">
         <button class="filter-pill active" data-filter="all" data-en="All Posts" data-de="Alle Beiträge">All Posts</button>
+        <button class="filter-pill" data-filter="dreamkey">Dreamkey</button>
         <button class="filter-pill" data-filter="fehler" data-en="Mistake of the Week" data-de="Fehler der Woche">Mistake of the Week</button>
         <button class="filter-pill" data-filter="investing" data-en="Investing" data-de="Investieren">Investing</button>
         <button class="filter-pill" data-filter="legal" data-en="Legal & Visas" data-de="Recht & Visa">Legal & Visas</button>
@@ -140,7 +141,28 @@
         <div class="blog-grid" id="blogGrid">
 
             <!-- ===== FEATURED POST (full width) ===== -->
-            <article class="post-card post-card--featured" data-category="fehler">
+            <article class="post-card post-card--featured" data-category="dreamkey">
+                <div class="post-card-img-wrap">
+                    <div class="post-card-img-placeholder" style="background: linear-gradient(135deg, #16192b 0%, #2a2410 100%);">
+                        <span class="post-card-img-label">DREAMKEY</span>
+                    </div>
+                </div>
+                <div class="post-card-body">
+                    <span class="post-card-tag">Dreamkey</span>
+                    <h2 class="post-card-title">
+                        <a href="dreamkey-01-what-we-are-doing.html" data-en='What Dreamkey Is Doing Now' data-de='Was Dreamkey gerade macht'>What Dreamkey Is Doing Now</a>
+                    </h2>
+                    <p class="post-card-excerpt" data-en='Two companies, one focus: hospitality. What I am building at Dreamkey Media and Dreamkey Entertainment.' data-de='Zwei Firmen, ein Fokus: das Gastgewerbe. Woran ich bei Dreamkey Media und Dreamkey Entertainment arbeite.'>Two companies, one focus: hospitality. What I am building at Dreamkey Media and Dreamkey Entertainment.</p>
+                    <div class="post-card-meta">
+                        <span class="post-card-date">December 2026</span>
+                        <span class="post-card-read" data-en="2 min read" data-de="2 Min. Lesezeit">2 min read</span>
+                    </div>
+                    <a href="dreamkey-01-what-we-are-doing.html" class="post-card-link" data-en='Read the Article →' data-de='Artikel lesen →'>Read the Article →</a>
+                </div>
+            </article>
+
+            
+            <article class="post-card" data-category="fehler">
                 <div class="post-card-img-wrap">
                     <div class="post-card-img-placeholder" style="background: linear-gradient(135deg, #1a1520 0%, #2a1f10 100%);">
                         <span class="post-card-img-label">FEHLER #01</span>
@@ -248,7 +270,7 @@
         </div>
         <div class="footer-tbh">
             <span class="footer-tbh-label" data-en="Also follow Marco on" data-de="Marco auch folgen auf">Also follow Marco on</span>
-            <a href="https://www.thaibyheart.com" target="_blank" rel="noopener" class="footer-tbh-link">Thai by Heart ↗</a>
+            <a href="https://www.facebook.com/thaibyheart" target="_blank" rel="noopener" class="footer-tbh-link">Thai by Heart ↗</a>
             <span class="footer-tbh-sep">·</span>
             <span class="footer-tbh-sub" data-en="250K+ community about life in Thailand" data-de="250K+ Community über das Leben in Thailand">250K+ community about life in Thailand</span>
         </div>
