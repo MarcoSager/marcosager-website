@@ -497,6 +497,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   transition: gap 0.2s;
 }
 .service-link:hover { gap: 0.8rem; }
+/* whole card is clickable */
+.service-link { align-self: flex-start; }
+.service-link::before { content: ''; position: absolute; inset: 0; z-index: 1; }
 
 /* ===== ABOUT ===== */
 .about-section { padding: 7rem 0; background: var(--bg); }
