@@ -637,6 +637,14 @@
   align-items: flex-end;
   padding: 1rem 1.25rem;
 }
+.post-card-img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.post-card:hover .post-card-img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .post-card:hover .post-card-img { transform: none; } }
 .post-card-img-label {
   font-family: var(--sans);
   font-size: 0.55rem;
