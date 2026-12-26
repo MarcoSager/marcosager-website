@@ -1332,3 +1332,12 @@ a.dk-card:hover, a.dk-card:focus-visible { transform: translateY(-6px); border-c
 .dk-circles img { width: 120px; height: 120px; border-radius: 50%; transition: transform 0.35s, box-shadow 0.35s; }
 .dk-circles a:hover img, .dk-circles a:focus-visible img { transform: scale(1.07); box-shadow: 0 0 30px rgba(201,168,76,0.45); }
 .dk-circles small { color: var(--gold); font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.footer-company { display: block; margin-top: 0.35rem; font-size: 0.65rem; color: var(--text-faint); }
+.footer-universe { grid-column: 1 / -1; text-align: center; padding-top: 2rem; border-top: 1px solid var(--border); }
+.fu-title { display: block; margin-bottom: 1.25rem; color: var(--gold); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+.fu-list { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1.25rem 2rem; }
+.fu-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 120px; font-size: 0.72rem; color: var(--text-muted); text-align: center; transition: color 0.2s; }
+.fu-item img { width: 72px; height: 64px; object-fit: contain; }
+.fu-item img[src$="tbh.png"], .fu-item img[src$="mica.png"] { width: 64px; border-radius: 50%; }
+a.fu-item:hover { color: var(--gold); }
+.fu-item small { color: var(--gold-dim); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; }
