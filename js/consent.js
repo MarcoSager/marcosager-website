@@ -12,7 +12,8 @@
 
   function loadGoogle() {
     window['ga-disable-' + GA_ID] = false;
-    if (window.dataLayer) return;
+    /* Local test runs stay out of the reports. */
+    if (window.dataLayer || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
     window.dataLayer = [];
     var s = document.createElement('script');
     s.async = true;
@@ -39,11 +40,16 @@
   }
 
   /* Button clicks. A booking click is not a confirmed booking. */
+  function track(name) { if (window.dataLayer) gtag('event', name); }
+  function meta(type, name) { if (window.fbq) window.fbq(type, name); }
+
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || read() !== 'yes' || !window.fbq) return;
-    if (a.href.indexOf('/widget/booking/') > -1) { window.fbq('trackCustom', 'BookingClick'); gtag('event', 'booking_click'); }
-    else if (a.href.indexOf('https://wa.me/') === 0) { window.fbq('track', 'Contact'); gtag('event', 'whatsapp_click'); }
+    if (!a || read() !== 'yes') return;
+    if (a.hostname === 'calendly.com') { meta('trackCustom', 'BookingClick'); track('booking_click'); }
+    else if (a.hostname === 'wa.me') { meta('track', 'Contact'); track('whatsapp_click'); }
+    else if (a.protocol === 'mailto:') track('email_click');
+    else if (a.hostname === 'book.marcosager.com' || a.hostname === 'bookth.marcosager.com') track('book_click');
   });
 
   var box;
@@ -80,19 +86,23 @@
     document.body.appendChild(box);
   }
 
-  /* "Cookies" button in the footer lets the visitor change the choice. */
+  function label() { return document.documentElement.lang === 'de' ? 'Cookie-Einstellungen' : 'Cookie settings'; }
+
+  /* "Cookie settings" button in the footer lets the visitor change the choice. */
   var footer = document.querySelector('.footer-bottom');
+  var link;
   if (footer) {
-    var link = document.createElement('button');
+    link = document.createElement('button');
     link.type = 'button';
     link.className = 'consent-reopen';
-    link.textContent = 'Cookies';
+    link.textContent = label();
     link.addEventListener('click', show);
     footer.appendChild(link);
   }
 
-  /* Redraw the open banner when the language is switched. */
+  /* Relabel the button and redraw the open banner when the language is switched. */
   new MutationObserver(function () {
+    if (link) link.textContent = label();
     if (box) { close(); show(); }
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
