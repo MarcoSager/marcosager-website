@@ -50,6 +50,10 @@
     else if (a.hostname === 'wa.me') { meta('track', 'Contact'); track('whatsapp_click'); }
     else if (a.protocol === 'mailto:') track('email_click');
     else if (a.hostname === 'book.marcosager.com' || a.hostname === 'bookth.marcosager.com') track('book_click');
+    else {
+      var social = /(^|\.)(facebook|instagram|tiktok|youtube|linkedin)\.com$/.exec(a.hostname);
+      if (social) track(social[2] + '_click');
+    }
   });
 
   var box;
